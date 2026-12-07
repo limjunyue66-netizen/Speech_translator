@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI Multilingual Speech Translator</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="studio-shell">
+    <!-- Left Control Panel (Sidebar on Desktop, Top+Bottom Dock on Mobile) -->
+    <aside class="studio-sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 8l6 6"></path>
+              <path d="M4 14l6-6 2-3"></path>
+              <path d="M2 5h12"></path>
+              <path d="M7 2h1"></path>
+              <path d="M22 22l-5-10-5 10"></path>
+              <path d="M14 18h6"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>AI Speech Translator</h1>
+            <p>Real-time Voice &amp; Text Studio</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="clearBtn" class="header-btn" type="button" title="Clear conversation">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+            <span class="btn-label">Clear</span>
+          </button>
+
+          <button id="autoSpeakBtn" class="header-btn active" type="button" title="Auto Speak: ON (click to mute)">
+            <svg id="autoSpeakIconOn" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="autoSpeakIconOff" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="autoSpeakLabel" class="btn-label">Auto Speak</span>
+          </button>
+
+          <button id="settingsBtn" class="header-btn" type="button" title="API &amp; Model Settings">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="btn-label">Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Control Cards (Languages + Voice Controls) -->
+      <div class="sidebar-controls">
+        <div class="panel-section">
+          <div class="section-title">Languages</div>
+          <div class="lang-stack">
+            <div class="lang-field">
+              <span class="lang-tag">A</span>
+              <select id="langASelect" class="lang-select" aria-label="Language A"></select>
+            </div>
+
+            <div class="swap-row">
+              <button id="swapLangBtn" class="swap-btn" type="button" title="Swap languages" aria-label="Swap languages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="lang-field">
+              <span class="lang-tag">B</span>
+              <select id="langBSelect" class="lang-select" aria-label="Language B"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section voice-section">
+          <div class="section-title">Speaking Direction</div>
+          <div class="direction-stack">
+            <button id="dirAtoBBtn" class="dir-pill active" type="button" title="Switch speaking direction">
+              Chinese (Simplified) &rarr; English (US)
+            </button>
+            <button id="dirBtoABtn" class="dir-pill" type="button" title="Switch speaking direction">
+              English (US) &rarr; Chinese (Simplified)
+            </button>
+          </div>
+
+          <button id="listenBtn" class="listen-btn" type="button" title="Click to start listening">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <span id="listenBtnLabel">Start Listening</span>
+            <span id="micMeter" class="mic-meter hidden" aria-hidden="true">
+              <span class="meter-bar"></span>
+              <span class="meter-bar"></span>
+              <span class="meter-bar"></span>
+            </span>
+          </button>
+
+          <p class="shortcut-hint">Tip: Press <kbd>Space</kbd> on desktop to switch speaker</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Workspace: Live Translation Feed + Text Composer -->
+    <section class="studio-workspace">
+      <div class="workspace-topbar">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          Live Translation Stream
+        </div>
+        <span class="topbar-hint">Tap any translation card to replay audio</span>
+      </div>
+
+      <main class="chat-main" id="chatMain">
+        <div class="chat-container" id="chatContainer">
+          <section class="welcome-card" id="welcomeCard">
+            <div class="welcome-title">Ready to translate in real time</div>
+            <ul>
+              <li>Pick <strong>Language A</strong> and <strong>Language B</strong>, then tap <strong>Start Listening</strong> or type below.</li>
+              <li>Switch who is speaking with the direction buttons or press <strong>Spacebar</strong>.</li>
+              <li>Click any translated bubble to hear it spoken aloud again.</li>
+            </ul>
+          </section>
+
+          <div id="messagesList" class="messages-list"></div>
+
+          <div id="interimRow" class="message-row row-right hidden">
+            <div class="interim-bubble" id="interimText"></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="composer-footer">
+        <form id="textForm" class="input-row" autocomplete="off">
+          <input
+            id="messageInput"
+            type="text"
+            class="text-input"
+            placeholder="Type a message to translate..."
+            aria-label="Type a message to translate"
+          >
+          <button id="sendBtn" class="send-btn" type="submit" title="Send message">
+            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span class="send-label">Send</span>
+          </button>
+        </form>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg class="modal-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <h2 id="settingsModalTitle">API &amp; Model Settings</h2>
+        </div>
+        <button id="closeModalBtn" class="modal-close-btn" type="button" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="apiKeyInput">Google Gemini API Key</label>
+          <p id="savedKeyStatus" class="saved-key-status">No API key saved yet.</p>
+          <div class="password-wrap">
+            <input
+              id="apiKeyInput"
+              type="password"
+              class="form-control"
+              placeholder="Enter new API key (leave blank to keep current)"
+              autocomplete="off"
+            >
+            <button id="toggleKeyVisBtn" class="eye-btn" type="button" title="Show/Hide API key" aria-label="Toggle API key visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="primaryModelSelect">Primary Model</label>
+          <select id="primaryModelSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="fallbackModelSelect">Fallback Model (auto-used if primary fails)</label>
+          <select id="fallbackModelSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="speechModeSelect">Voice Recognition Engine</label>
+          <select id="speechModeSelect" class="form-control">
+            <option value="web-speech">Browser Live Speech — Instant Ultra-Low Latency (Recommended)</option>
+            <option value="gemini-audio">AI Audio — Gemini Direct (High Accuracy, Any Accent)</option>
+          </select>
+        </div>
+
+        <div id="settingsStatusBanner" class="status-banner hidden" role="status"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="testApiBtn" class="modal-btn secondary-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Test API Connection
+        </button>
+        <button id="saveSettingsBtn" class="modal-btn primary-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clearModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg class="modal-title-icon danger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+          <h2 id="clearModalTitle">Clear Conversation</h2>
+        </div>
+        <button id="closeClearModalBtn" class="modal-close-btn" type="button" aria-label="Close confirmation">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Are you sure you want to delete all chat history? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelClearBtn" class="modal-btn secondary-btn" type="button">Cancel</button>
+        <button id="confirmClearBtn" class="modal-btn danger-btn" type="button">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/languages.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
